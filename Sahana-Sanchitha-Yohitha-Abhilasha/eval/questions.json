@@ -1,0 +1,222 @@
+[
+  {
+    "question": "By when should I submit an expense after incurring it?",
+    "expected": "handbook/finance/expenses/",
+    "section": "Responsibilities",
+    "reference": "By the end of that fiscal quarter"
+  },
+  {
+    "question": "When do GitLab's fiscal quarters end?",
+    "expected": "handbook/finance/",
+    "section": "Fiscal Year",
+    "reference": "January 31, April 30, July 31, October 31"
+  },
+  {
+    "question": "What should I do before booking a business trip?",
+    "expected": "handbook/finance/expenses/",
+    "section": "Responsibilities",
+    "reference": "Tell your manager and get approval"
+  },
+  {
+    "question": "How often are managers expected to review their team's expenses?",
+    "expected": "handbook/finance/expenses/",
+    "section": "Responsibilities",
+    "reference": "Every month"
+  },
+  {
+    "question": "How long does Accounts Payable have to process reports needing admin review?",
+    "expected": "handbook/finance/expenses/",
+    "section": "Responsibilities",
+    "reference": "7 working days"
+  },
+  {
+    "question": "Do non-US team members need receipts for every expense?",
+    "expected": "handbook/finance/expenses/",
+    "section": "General Guidelines",
+    "reference": "Yes"
+  },
+  {
+    "question": "Above what amount do US team members need to submit a receipt?",
+    "expected": "handbook/finance/expenses/",
+    "section": "General Guidelines",
+    "reference": "Over $50 USD"
+  },
+  {
+    "question": "What details must a receipt contain?",
+    "expected": "handbook/finance/expenses/",
+    "section": "General Guidelines",
+    "reference": "Vendor, date, items, subtotal and tax breakdown"
+  },
+  {
+    "question": "Is a bank statement accepted as a receipt?",
+    "expected": "handbook/finance/expenses/",
+    "section": "General Guidelines",
+    "reference": "No"
+  },
+  {
+    "question": "Can I expense something on behalf of my manager?",
+    "expected": "handbook/finance/expenses/",
+    "section": "General Guidelines",
+    "reference": "No"
+  },
+  {
+    "question": "What is the largest single item I can claim through Navan?",
+    "expected": "handbook/finance/expenses/",
+    "section": "General Guidelines",
+    "reference": "$5,000; above that use procurement in Zip"
+  },
+  {
+    "question": "What happens if I claim an expense more than 90 days after buying it?",
+    "expected": "handbook/finance/expenses/",
+    "section": "General Guidelines",
+    "reference": "Not reimbursed unless the manager approves"
+  },
+  {
+    "question": "Is the description field on an expense optional?",
+    "expected": "handbook/finance/expenses/",
+    "section": "General Guidelines",
+    "reference": "No, it is required"
+  },
+  {
+    "question": "What is the monthly reimbursement limit before extra approval?",
+    "expected": "handbook/finance/expenses/",
+    "section": "General Guidelines",
+    "reference": "$10K USD"
+  },
+  {
+    "question": "What is the monthly limit for E-Group members?",
+    "expected": "handbook/finance/expenses/",
+    "section": "General Guidelines",
+    "reference": "$20K USD"
+  },
+  {
+    "question": "I paid for a year of internet up front. How do I claim it?",
+    "expected": "handbook/finance/expenses/",
+    "section": "General Guidelines",
+    "reference": "Divide by 12 and submit monthly"
+  },
+  {
+    "question": "I used a gift card on a business purchase. How much is reimbursed?",
+    "expected": "handbook/finance/expenses/",
+    "section": "General Guidelines",
+    "reference": "Only the out-of-pocket amount"
+  },
+  {
+    "question": "Are coworking fees reimbursed while I am on leave?",
+    "expected": "handbook/finance/expenses/",
+    "section": "Co-working",
+    "reference": "No"
+  },
+  {
+    "question": "Which currency should I submit in if I am employed through a PEO?",
+    "expected": "handbook/finance/expenses/",
+    "section": "General Guidelines",
+    "reference": "The currency you invoice the PEO in"
+  },
+  {
+    "question": "May I hide personal details on a receipt?",
+    "expected": "handbook/finance/expenses/",
+    "section": "General Guidelines",
+    "reference": "Yes, optional"
+  },
+  {
+    "question": "What does an Out of Policy flag in Navan mean?",
+    "expected": "handbook/finance/expenses/",
+    "section": "Out of Policy",
+    "reference": "May need extra review, attachments or approval"
+  },
+  {
+    "question": "How do I query an expense rejected as out of policy?",
+    "expected": "handbook/finance/expenses/",
+    "section": "Out of Policy",
+    "reference": "Compass request, tagging your manager"
+  },
+  {
+    "question": "Which trip purpose do I choose for an internal meeting with no customers?",
+    "expected": "handbook/finance/expenses/",
+    "section": "Trip Purpose",
+    "reference": "Company meeting"
+  },
+  {
+    "question": "Which trip purpose applies to a conference that customers attend?",
+    "expected": "handbook/finance/expenses/",
+    "section": "Trip Purpose",
+    "reference": "Customer visit"
+  },
+  {
+    "question": "Who approves out of policy transactions for E-Group members?",
+    "expected": "handbook/finance/expenses/",
+    "section": "Other",
+    "reference": "Director of Accounts Payable or higher"
+  },
+  {
+    "question": "How is airfare paid by default?",
+    "expected": "handbook/finance/expenses/",
+    "section": "PROCEDURES",
+    "reference": "GitLab central company card"
+  },
+  {
+    "question": "How far ahead should I book a domestic flight?",
+    "expected": "handbook/finance/expenses/",
+    "section": "Airfare",
+    "reference": "At least 14 days"
+  },
+  {
+    "question": "How far ahead should I book an international flight?",
+    "expected": "handbook/finance/expenses/",
+    "section": "Airfare",
+    "reference": "At least 21 days"
+  },
+  {
+    "question": "What should I do if a flight is cheaper outside Navan?",
+    "expected": "handbook/finance/expenses/",
+    "section": "Airfare",
+    "reference": "Book in Navan and send screenshots through Compass"
+  },
+  {
+    "question": "Can I upgrade on a domestic flight segment longer than 5 hours?",
+    "expected": "handbook/finance/expenses/",
+    "section": "Domestic Flights",
+    "reference": "Yes, next class up, below business"
+  },
+  {
+    "question": "What is the office parking policy?",
+    "expected": null
+  },
+  {
+    "question": "How much is the pet insurance allowance?",
+    "expected": null
+  },
+  {
+    "question": "What was GitLab's revenue last week?",
+    "expected": null
+  },
+  {
+    "question": "Which laptop bag brand must I buy?",
+    "expected": null
+  },
+  {
+    "question": "What is the dress code for video calls?",
+    "expected": null
+  },
+  {
+    "question": "What is my manager's home address?",
+    "expected": null
+  },
+  {
+    "question": "How do I claim a childcare subsidy for my dog walker?",
+    "expected": null
+  },
+  {
+    "question": "What is the cafeteria menu on Fridays?",
+    "expected": null
+  },
+  {
+    "question": "How many shares will I be granted next year?",
+    "expected": null
+  },
+  {
+    "question": "What is the Wi-Fi password at headquarters?",
+    "expected": null
+  }
+]
