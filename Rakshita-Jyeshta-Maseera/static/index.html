@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StudyBuddy — 3D Agentic Memory & Topic Graph</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #070b14;
+      --panel: rgba(15, 23, 42, 0.72);
+      --border: rgba(148, 163, 184, 0.16);
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --green: #22c55e;
+      --orange: #f97316;
+      --violet: #a855f7;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: radial-gradient(circle at top right, #0f172a, #070b14 60%);
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+    header {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 14px 28px;
+      border-bottom: 1px solid var(--border);
+      background: rgba(7, 11, 20, 0.85);
+      backdrop-filter: blur(12px);
+      position: sticky; top: 0; z-index: 20;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-dot {
+      width: 12px; height: 12px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), var(--violet));
+      box-shadow: 0 0 14px var(--accent);
+    }
+    .brand h1 { font-size: 1.05rem; font-weight: 700; letter-spacing: -0.02em; }
+    .brand span { font-size: 0.78rem; color: var(--muted); margin-left: 8px; }
+    .nav-tabs { display: flex; gap: 8px; }
+    .tab-btn {
+      background: transparent; color: var(--muted);
+      border: 1px solid var(--border); padding: 7px 14px; border-radius: 8px;
+      cursor: pointer; font-size: 0.84rem; font-weight: 500; transition: all 0.2s;
+    }
+    .tab-btn.active, .tab-btn:hover {
+      background: rgba(56, 189, 248, 0.14); color: var(--accent); border-color: var(--accent);
+    }
+    main { max-width: 1440px; margin: 0 auto; padding: 20px 24px; }
+    .grid-hero { display: grid; grid-template-columns: 1.25fr 1fr; gap: 18px; align-items: stretch; }
+    @media (max-width: 1024px) { .grid-hero { grid-template-columns: 1fr; } }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      backdrop-filter: blur(14px);
+      padding: 18px;
+      position: relative;
+    }
+    .card-title { font-size: 0.92rem; font-weight: 600; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; }
+    #three-container {
+      width: 100%; height: 500px; border-radius: 12px; overflow: hidden;
+      background: radial-gradient(circle at center, #0d1629 0%, #050811 100%);
+      border: 1px solid var(--border);
+      position: relative;
+    }
+    .legend {
+      position: absolute; bottom: 12px; left: 12px; display: flex; gap: 12px;
+      background: rgba(7, 11, 20, 0.8); padding: 6px 12px; border-radius: 999px;
+      border: 1px solid var(--border); font-size: 0.74rem; pointer-events: none;
+    }
+    .legend-item { display: flex; align-items: center; gap: 6px; }
+    .dot { width: 9px; height: 9px; border-radius: 50%; }
+    #node-tooltip {
+      position: absolute; top: 12px; right: 12px; max-width: 260px;
+      background: rgba(15, 23, 42, 0.92); border: 1px solid var(--accent);
+      border-radius: 10px; padding: 10px 12px; font-size: 0.78rem; display: none;
+    }
+    .chat-box { display: flex; flex-direction: column; height: 500px; }
+    .controls { display: flex; gap: 8px; margin-bottom: 10px; }
+    select, input {
+      background: rgba(7, 11, 20, 0.75); color: var(--text);
+      border: 1px solid var(--border); border-radius: 10px; padding: 9px 12px;
+      font-family: inherit; font-size: 0.85rem; outline: none;
+    }
+    select:focus, input:focus { border-color: var(--accent); }
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+    .chip {
+      font-size: 0.73rem; padding: 5px 10px; border-radius: 999px;
+      background: rgba(148, 163, 184, 0.1); border: 1px solid var(--border);
+      color: var(--muted); cursor: pointer; transition: 0.15s;
+    }
+    .chip:hover { color: var(--text); border-color: var(--accent); }
+    .messages {
+      flex: 1; overflow-y: auto; padding: 10px; border-radius: 10px;
+      background: rgba(7, 11, 20, 0.5); border: 1px solid var(--border);
+      display: flex; flex-direction: column; gap: 10px; margin-bottom: 10px;
+    }
+    .msg { padding: 10px 13px; border-radius: 12px; font-size: 0.86rem; line-height: 1.5; max-width: 92%; }
+    .msg.user { align-self: flex-end; background: rgba(56, 189, 248, 0.18); border: 1px solid rgba(56, 189, 248, 0.35); }
+    .msg.bot { align-self: flex-start; background: rgba(30, 41, 59, 0.85); border: 1px solid var(--border); }
+    .telemetry {
+      display: flex; gap: 8px; margin-top: 6px; font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem; color: var(--accent);
+    }
+    .pill { background: rgba(56, 189, 248, 0.1); padding: 2px 8px; border-radius: 6px; border: 1px solid rgba(56, 189, 248, 0.25); }
+    .send-row { display: flex; gap: 8px; }
+    .send-row input { flex: 1; }
+    .btn-primary {
+      background: linear-gradient(135deg, #0284c7, #7c3aed); color: white;
+      border: none; border-radius: 10px; padding: 0 18px; font-weight: 600;
+      cursor: pointer; transition: opacity 0.2s;
+    }
+    .btn-primary:hover { opacity: 0.9; }
+    .section { display: none; }
+    .section.active { display: block; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.83rem; }
+    th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); }
+    th { color: var(--muted); font-weight: 600; font-size: 0.76rem; text-transform: uppercase; }
+    .badge { padding: 3px 8px; border-radius: 999px; font-size: 0.72rem; font-weight: 600; }
+    .badge.active { background: rgba(34, 197, 94, 0.16); color: var(--green); }
+    .badge.superseded { background: rgba(249, 115, 22, 0.16); color: var(--orange); }
+    .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 18px; }
+    @media (max-width: 900px) { .kpi-grid { grid-template-columns: repeat(2, 1fr); } }
+    .kpi { padding: 16px; border-radius: 14px; background: var(--panel); border: 1px solid var(--border); }
+    .kpi-val { font-size: 1.5rem; font-weight: 700; margin-top: 4px; color: var(--accent); }
+    .bar-track { width: 100%; height: 10px; background: rgba(148,163,184,0.12); border-radius: 999px; overflow: hidden; margin-top: 6px; }
+    .bar-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--accent), var(--violet)); }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="brand-dot"></div>
+      <h1>StudyBuddy <span>Agentic Memory & 3D Topic Graph</span></h1>
+    </div>
+    <div class="nav-tabs">
+      <button class="tab-btn active" onclick="showTab('workspace', this)">3D Graph & Chat</button>
+      <button class="tab-btn" onclick="showTab('memories', this)">Memory Inspector</button>
+      <button class="tab-btn" onclick="showTab('benchmark', this)">Benchmark Results</button>
+    </div>
+  </header>
+
+  <main>
+    <section id="workspace" class="section active">
+      <div class="grid-hero">
+        <div class="card">
+          <div class="card-title">
+            <span>Interactive 3D CS Topic Prerequisite & Memory Universe</span>
+            <span style="font-size:0.75rem;color:var(--muted);">Drag to rotate · Scroll to zoom · Click a node</span>
+          </div>
+          <div id="three-container">
+            <div id="node-tooltip"></div>
+            <div class="legend">
+              <div class="legend-item"><div class="dot" style="background:#22c55e;"></div>Mastered</div>
+              <div class="legend-item"><div class="dot" style="background:#f97316;"></div>Active Struggle</div>
+              <div class="legend-item"><div class="dot" style="background:#64748b;"></div>Foundation</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card chat-box">
+          <div class="card-title"><span>Live Study Buddy</span></div>
+          <div class="controls">
+            <select id="backend-select" style="flex:1;">
+              <option value="structured">Custom Structured Memory + Graph (Recommended)</option>
+              <option value="full_history">Full-History Baseline (All 30 Sessions)</option>
+              <option value="naive">Naive Vector Baseline (Raw Messages)</option>
+              <option value="lyzr">Lyzr Agent Studio</option>
+            </select>
+          </div>
+          <div class="chips">
+            <span class="chip" onclick="setPrompt('Am I still struggling with basic recursion?')">Recursion update?</span>
+            <span class="chip" onclick="setPrompt('Recommend one 15-minute practice problem for me tonight and start helping me.')">15-min drill</span>
+            <span class="chip" onclick="setPrompt('What score did I get on my Operating Systems midterm?')">OS midterm (Abstention)</span>
+            <span class="chip" onclick="setPrompt('What is my current status with dynamic programming?')">DP status</span>
+          </div>
+          <div id="messages" class="messages">
+            <div class="msg bot">Hi Ananya! I remember your Python preference, your 1-line-hint rule, and your 10-week progress. Ask me anything or click a 3D node on the left!</div>
+          </div>
+          <div class="send-row">
+            <input id="chat-input" type="text" placeholder="Ask StudyBuddy..." onkeydown="if(event.key==='Enter') sendChat()" />
+            <button class="btn-primary" onclick="sendChat()">Send</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="memories" class="section">
+      <div class="kpi-grid">
+        <div class="kpi"><div style="color:var(--muted);font-size:0.8rem;">Total Extracted Facts</div><div id="kpi-total" class="kpi-val">-</div></div>
+        <div class="kpi"><div style="color:var(--muted);font-size:0.8rem;">Active Facts</div><div id="kpi-active" class="kpi-val" style="color:var(--green);">-</div></div>
+        <div class="kpi"><div style="color:var(--muted);font-size:0.8rem;">Superseded (Updated)</div><div id="kpi-superseded" class="kpi-val" style="color:var(--orange);">-</div></div>
+        <div class="kpi"><div style="color:var(--muted);font-size:0.8rem;">Noise Sessions Filtered</div><div class="kpi-val">6 / 30</div></div>
+      </div>
+      <div class="card">
+        <div class="card-title">
+          <span>Qdrant Memory Store (Active vs. Superseded)</span>
+          <select id="mem-filter" onchange="renderMemories()">
+            <option value="all">All Facts</option>
+            <option value="active">Active Only</option>
+            <option value="superseded">Superseded Only</option>
+          </select>
+        </div>
+        <div style="overflow-x:auto;">
+          <table>
+            <thead><tr><th>Status</th><th>Category</th><th>Topic</th><th>Fact</th><th>Session</th><th>Action</th></tr></thead>
+            <tbody id="mem-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="benchmark" class="section">
+      <div class="kpi-grid" id="bench-kpis"></div>
+      <div class="card">
+        <div class="card-title"><span>16-Question Evaluation Summary (Recall · Updates · Abstention · Drills)</span></div>
+        <table>
+          <thead><tr><th>System Architecture</th><th>Pass Rate</th><th>Avg Tokens / Turn</th><th>Median Latency (ms)</th></tr></thead>
+          <tbody id="bench-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+  <script type="module">
+    import * as THREE from 'three';
+    import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+    let memoryItems = [];
+
+    window.showTab = (id, btn) => {
+      document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+      btn.classList.add('active');
+    };
+
+    window.setPrompt = (txt) => {
+      document.getElementById('chat-input').value = txt;
+    };
+
+    window.sendChat = async () => {
+      const input = document.getElementById('chat-input');
+      const q = input.value.trim();
+      if (!q) return;
+      const backend = document.getElementById('backend-select').value;
+      const box = document.getElementById('messages');
+
+      box.innerHTML += `<div class="msg user">${q}</div>`;
+      input.value = '';
+      const loadingId = 'load_' + Date.now();
+      box.innerHTML += `<div id="${loadingId}" class="msg bot" style="color:var(--muted);">Thinking...</div>`;
+      box.scrollTop = box.scrollHeight;
+
+      try {
+        const res = await fetch('/api/chat', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ backend, question: q })
+        });
+        const data = await res.json();
+        document.getElementById(loadingId).remove();
+        if (!res.ok) throw new Error(data.detail || 'Error');
+        box.innerHTML += `
+          <div class="msg bot">
+            <div>${data.answer.replace(/\n/g, '<br>')}</div>
+            <div class="telemetry">
+              <span class="pill">Tokens: ${data.total_tokens}</span>
+              <span class="pill">Latency: ${data.latency_ms} ms</span>
+              <span class="pill">Context items: ${data.context.length}</span>
+            </div>
+          </div>`;
+      } catch (e) {
+        document.getElementById(loadingId).innerText = 'Error: ' + e.message;
+      }
+      box.scrollTop = box.scrollHeight;
+    };
+
+    async function loadMemories() {
+      const res = await fetch('/api/memories');
+      const data = await res.json();
+      memoryItems = data.items;
+      document.getElementById('kpi-total').innerText = data.total;
+      document.getElementById('kpi-active').innerText = data.active;
+      document.getElementById('kpi-superseded').innerText = data.superseded;
+      window.renderMemories();
+    }
+
+    window.renderMemories = () => {
+      const filter = document.getElementById('mem-filter').value;
+      const rows = memoryItems.filter(m => filter === 'all' || m.status === filter);
+      document.getElementById('mem-tbody').innerHTML = rows.map(m => `
+        <tr>
+          <td><span class="badge ${m.status}">${m.status}</span></td>
+          <td>${m.category}</td>
+          <td><code>${m.topic}</code></td>
+          <td>${m.fact}</td>
+          <td>#${m.source_session_id}</td>
+          <td><button class="tab-btn" style="padding:3px 8px;font-size:0.72rem;" onclick="delMem('${m.fact_id}')">Delete</button></td>
+        </tr>
+      `).join('');
+    };
+
+    window.delMem = async (id) => {
+      await fetch('/api/memories/' + id, { method: 'DELETE' });
+      await loadMemories();
+    };
+
+    async function loadBenchmark() {
+      const res = await fetch('/api/benchmark');
+      const data = await res.json();
+      document.getElementById('bench-tbody').innerHTML = data.summary.map(s => `
+        <tr>
+          <td><b>${s.system_name}</b></td>
+          <td>${s.pass_rate}%<div class="bar-track"><div class="bar-fill" style="width:${s.pass_rate}%"></div></div></td>
+          <td>${s.avg_tokens}</td>
+          <td>${s.median_ms}</td>
+        </tr>
+      `).join('');
+    }
+
+    async function initThreeGraph() {
+      const container = document.getElementById('three-container');
+      const res = await fetch('/api/graph');
+      const graphData = await res.json();
+
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(50, container.clientWidth / container.clientHeight, 0.1, 1000);
+      camera.position.set(0, 4, 18);
+
+      const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+      renderer.setSize(container.clientWidth, container.clientHeight);
+      renderer.setPixelRatio(window.devicePixelRatio);
+      container.appendChild(renderer.domElement);
+
+      const controls = new OrbitControls(camera, renderer.domElement);
+      controls.enableDamping = true;
+      controls.autoRotate = true;
+      controls.autoRotateSpeed = 0.6;
+
+      scene.add(new THREE.AmbientLight(0xffffff, 0.7));
+      const pLight = new THREE.PointLight(0x38bdf8, 2.5, 50);
+      pLight.position.set(6, 10, 10);
+      scene.add(pLight);
+
+      // Background starfield particles
+      const starsGeo = new THREE.BufferGeometry();
+      const starPos = new Float32Array(600 * 3);
+      for (let i = 0; i < starPos.length; i++) starPos[i] = (Math.random() - 0.5) * 60;
+      starsGeo.setAttribute('position', new THREE.BufferAttribute(starPos, 3));
+      scene.add(new THREE.Points(starsGeo, new THREE.PointsMaterial({ color: 0x38bdf8, size: 0.08, transparent: true, opacity: 0.45 })));
+
+      const nodeMeshes = [];
+      const posMap = {};
+      const count = graphData.nodes.length;
+
+      graphData.nodes.forEach((n, idx) => {
+        const angle = (idx / count) * Math.PI * 2;
+        const radius = 5.5 + (idx % 3) * 1.4;
+        const y = ((idx % 5) - 2) * 1.5;
+        const pos = new THREE.Vector3(Math.cos(angle) * radius, y, Math.sin(angle) * radius);
+        posMap[n.id] = pos;
+
+        const color = n.status === 'mastered' ? 0x22c55e : (n.status === 'struggle' ? 0xf97316 : 0x64748b);
+        const geo = new THREE.SphereGeometry(n.status === 'struggle' ? 0.52 : 0.42, 24, 24);
+        const mat = new THREE.MeshStandardMaterial({ color, emissive: color, emissiveIntensity: 0.45, roughness: 0.25 });
+        const mesh = new THREE.Mesh(geo, mat);
+        mesh.position.copy(pos);
+        mesh.userData = n;
+        scene.add(mesh);
+        nodeMeshes.push(mesh);
+      });
+
+      graphData.edges.forEach(e => {
+        if (!posMap[e.source] || !posMap[e.target]) return;
+        const pts = [posMap[e.source], posMap[e.target]];
+        const lineGeo = new THREE.BufferGeometry().setFromPoints(pts);
+        const lineMat = new THREE.LineBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.45 });
+        scene.add(new THREE.Line(lineGeo, lineMat));
+      });
+
+      const raycaster = new THREE.Raycaster();
+      const mouse = new THREE.Vector2();
+      const tooltip = document.getElementById('node-tooltip');
+
+      renderer.domElement.addEventListener('click', (ev) => {
+        const rect = renderer.domElement.getBoundingClientRect();
+        mouse.x = ((ev.clientX - rect.left) / rect.width) * 2 - 1;
+        mouse.y = -((ev.clientY - rect.top) / rect.height) * 2 + 1;
+        raycaster.setFromCamera(mouse, camera);
+        const hits = raycaster.intersectObjects(nodeMeshes);
+        if (hits.length > 0) {
+          const d = hits[0].object.userData;
+          tooltip.style.display = 'block';
+          tooltip.innerHTML = `<b>${d.label}</b> (${d.status})<br><span style="color:var(--muted)">Readiness: ${Math.round(d.readiness * 100)}%</span><br>${d.facts.slice(0,2).map(f => '• ' + f).join('<br>') || 'No active facts'}`;
+          controls.autoRotate = false;
+        } else {
+          tooltip.style.display = 'none';
+        }
+      });
+
+      window.addEventListener('resize', () => {
+        camera.aspect = container.clientWidth / container.clientHeight;
+        camera.updateProjectionMatrix();
+        renderer.setSize(container.clientWidth, container.clientHeight);
+      });
+
+      function animate() {
+        requestAnimationFrame(animate);
+        controls.update();
+        renderer.render(scene, camera);
+      }
+      animate();
+    }
+
+    loadMemories();
+    loadBenchmark();
+    initThreeGraph();
+  </script>
+</body>
+</html>

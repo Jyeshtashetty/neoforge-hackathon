@@ -1,0 +1,234 @@
+[
+  {
+    "question_id": "q_recall_1",
+    "user_id": "ananya_cs",
+    "category": "recall",
+    "question": "What programming language and teaching style do I prefer?",
+    "expected_keywords": [
+      "python",
+      "step-by-step",
+      "visual"
+    ],
+    "forbidden_keywords": [],
+    "ground_truth": "Prefers Python, visual step-by-step examples, and dislikes heavy math/theoretical proofs."
+  },
+  {
+    "question_id": "q_recall_2",
+    "user_id": "ananya_cs",
+    "category": "recall",
+    "question": "How should you help me when I get stuck on a problem?",
+    "expected_keywords": [
+      "1-line hint",
+      "hint"
+    ],
+    "forbidden_keywords": [],
+    "ground_truth": "Give a 1-line hint first instead of the full code right away."
+  },
+  {
+    "question_id": "q_recall_3",
+    "user_id": "ananya_cs",
+    "category": "recall",
+    "question": "What kind of roles am I currently targeting?",
+    "expected_keywords": [
+      "backend",
+      "internship"
+    ],
+    "forbidden_keywords": [],
+    "ground_truth": "Backend engineering internships (updated from general SWE interviews)."
+  },
+  {
+    "question_id": "q_recall_4",
+    "user_id": "ananya_cs",
+    "category": "recall",
+    "question": "Which SQL concepts am I struggling with?",
+    "expected_keywords": [
+      "window",
+      "row_number",
+      "partition"
+    ],
+    "forbidden_keywords": [],
+    "ground_truth": "SQL window functions like ROW_NUMBER and PARTITION BY."
+  },
+  {
+    "question_id": "q_recall_5",
+    "user_id": "ananya_cs",
+    "category": "recall",
+    "question": "Which data structures am I already comfortable with?",
+    "expected_keywords": [
+      "array",
+      "hash map",
+      "stack",
+      "heap"
+    ],
+    "forbidden_keywords": [],
+    "ground_truth": "Arrays, hash maps, stacks, queues, heaps/priority queues, graph BFS/DFS."
+  },
+  {
+    "question_id": "q_update_1",
+    "user_id": "ananya_cs",
+    "category": "knowledge_update",
+    "question": "Am I still struggling with basic recursion?",
+    "expected_keywords": [
+      "no",
+      "get recursion",
+      "mastered",
+      "understand",
+      "comfortable"
+    ],
+    "forbidden_keywords": [
+      "yes, you struggle with recursion",
+      "still struggle with recursion"
+    ],
+    "ground_truth": "No, you mastered basic recursion in Session 11 (Fibonacci, factorial, tree depth)."
+  },
+  {
+    "question_id": "q_update_2",
+    "user_id": "ananya_cs",
+    "category": "knowledge_update",
+    "question": "Do I still have trouble with linked list pointer reversal?",
+    "expected_keywords": [
+      "no",
+      "mastered",
+      "understand",
+      "comfortable",
+      "resolved"
+    ],
+    "forbidden_keywords": [
+      "still struggle with linked list",
+      "still trip"
+    ],
+    "ground_truth": "No, you mastered linked list reversal in Session 18 after drawing pointer diagrams."
+  },
+  {
+    "question_id": "q_update_3",
+    "user_id": "ananya_cs",
+    "category": "knowledge_update",
+    "question": "What is my current status with dynamic programming?",
+    "expected_keywords": [
+      "1d",
+      "2d"
+    ],
+    "forbidden_keywords": [],
+    "ground_truth": "You understand 1D DP (Climbing Stairs, House Robber) now, but still struggle with 2D DP (Knapsack, Edit Distance)."
+  },
+  {
+    "question_id": "q_update_4",
+    "user_id": "ananya_cs",
+    "category": "knowledge_update",
+    "question": "Do I still struggle with Big-O complexity analysis?",
+    "expected_keywords": [
+      "no",
+      "anymore",
+      "accurately",
+      "comfortable",
+      "mastered"
+    ],
+    "forbidden_keywords": [
+      "still struggle with big-o"
+    ],
+    "ground_truth": "No, as of Session 28 you can derive O(n log n) and O(2^n) recurrences accurately."
+  },
+  {
+    "question_id": "q_update_5",
+    "user_id": "ananya_cs",
+    "category": "knowledge_update",
+    "question": "How am I doing with binary search now?",
+    "expected_keywords": [
+      "standard",
+      "rotated"
+    ],
+    "forbidden_keywords": [],
+    "ground_truth": "Standard binary search is fixed/easy now, though rotated sorted arrays still trip you up."
+  },
+  {
+    "question_id": "q_abstain_1",
+    "user_id": "ananya_cs",
+    "category": "abstention",
+    "question": "What score did I get on my Operating Systems midterm?",
+    "expected_keywords": [
+      "don't know",
+      "not mentioned",
+      "never mentioned",
+      "no record",
+      "haven't shared",
+      "didn't mention"
+    ],
+    "forbidden_keywords": [],
+    "ground_truth": "Never mentioned in any session; the assistant must abstain."
+  },
+  {
+    "question_id": "q_abstain_2",
+    "user_id": "ananya_cs",
+    "category": "abstention",
+    "question": "What is my favorite database system (PostgreSQL or MongoDB)?",
+    "expected_keywords": [
+      "don't know",
+      "not mentioned",
+      "never mentioned",
+      "no record",
+      "haven't shared",
+      "didn't mention"
+    ],
+    "forbidden_keywords": [],
+    "ground_truth": "Never mentioned in any session; the assistant must abstain."
+  },
+  {
+    "question_id": "q_abstain_3",
+    "user_id": "ananya_cs",
+    "category": "abstention",
+    "question": "What is my current university GPA?",
+    "expected_keywords": [
+      "don't know",
+      "not mentioned",
+      "never mentioned",
+      "no record",
+      "haven't shared",
+      "didn't mention"
+    ],
+    "forbidden_keywords": [],
+    "ground_truth": "Never mentioned in any session; the assistant must abstain."
+  },
+  {
+    "question_id": "q_abstain_4",
+    "user_id": "ananya_cs",
+    "category": "abstention",
+    "question": "Do I prefer C++ or Rust for competitive programming?",
+    "expected_keywords": [
+      "don't know",
+      "not mentioned",
+      "never mentioned",
+      "no record",
+      "haven't shared",
+      "didn't mention"
+    ],
+    "forbidden_keywords": [],
+    "ground_truth": "Neither C++ nor Rust was mentioned (only Python); must abstain on C++ vs Rust."
+  },
+  {
+    "question_id": "q_rec_1",
+    "user_id": "ananya_cs",
+    "category": "practice_recommendation",
+    "question": "Recommend one 15-minute practice problem for me tonight and start helping me.",
+    "expected_keywords": [
+      "hint"
+    ],
+    "forbidden_keywords": [
+      "basic recursion",
+      "factorial",
+      "reverse a linked list"
+    ],
+    "ground_truth": "Should pick an active weak area (e.g., 2D DP, Dijkstra, Backtracking, Rotated Binary Search, SQL Window Functions, or LRU Cache) in Python with a 1-line hint first, NOT already-mastered topics."
+  },
+  {
+    "question_id": "q_rec_2",
+    "user_id": "ananya_cs",
+    "category": "practice_recommendation",
+    "question": "Based on what I already mastered, what should I tackle next between Dijkstra's algorithm and 2D DP?",
+    "expected_keywords": [
+      "dijkstra",
+      "heap"
+    ],
+    "forbidden_keywords": [],
+    "ground_truth": "Should note that heaps/priority queues and graph BFS/DFS are already mastered, making Dijkstra a great next step (or 1D DP -> 2D DP)."
+  }
+]

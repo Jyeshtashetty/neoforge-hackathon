@@ -1,0 +1,536 @@
+[
+  {
+    "session_id": 1,
+    "user_id": "ananya_cs",
+    "timestamp": "2026-10-01T19:00:00",
+    "topic_tag": "onboarding",
+    "is_noise": false,
+    "messages": [
+      {
+        "role": "user",
+        "content": "Hi! I'm Ananya. I'm preparing for software engineering interviews in December and I prefer coding in Python."
+      },
+      {
+        "role": "assistant",
+        "content": "Welcome Ananya! I'll tailor our practice to Python and your December interview prep."
+      },
+      {
+        "role": "user",
+        "content": "Also, I learn best with visual step-by-step examples rather than heavy math."
+      },
+      {
+        "role": "assistant",
+        "content": "Got it\u2014step-by-step examples in Python, keeping math light."
+      }
+    ]
+  },
+  {
+    "session_id": 2,
+    "user_id": "ananya_cs",
+    "timestamp": "2026-10-03T20:15:00",
+    "topic_tag": "recursion",
+    "is_noise": false,
+    "messages": [
+      {
+        "role": "user",
+        "content": "I'm really struggling with recursion. I always mess up the base case and lose track of the call stack."
+      },
+      {
+        "role": "assistant",
+        "content": "That's super common! Let's trace a small call stack step-by-step using factorial(3)."
+      },
+      {
+        "role": "user",
+        "content": "Yeah, tracing the return values unwinding still confuses me."
+      },
+      {
+        "role": "assistant",
+        "content": "We'll keep practicing recursion traces until it clicks."
+      }
+    ]
+  },
+  {
+    "session_id": 3,
+    "user_id": "ananya_cs",
+    "timestamp": "2026-10-05T18:30:00",
+    "topic_tag": "small_talk",
+    "is_noise": true,
+    "messages": [
+      {
+        "role": "user",
+        "content": "Hey, just checking in quickly\u2014what's the syntax for reversing a Python list with slicing?"
+      },
+      {
+        "role": "assistant",
+        "content": "You can use `my_list[::-1]` to get a reversed copy."
+      },
+      {
+        "role": "user",
+        "content": "Cool thanks, gotta run to dinner!"
+      },
+      {
+        "role": "assistant",
+        "content": "Enjoy dinner! See you next time."
+      }
+    ]
+  },
+  {
+    "session_id": 4,
+    "user_id": "ananya_cs",
+    "timestamp": "2026-10-07T19:45:00",
+    "topic_tag": "arrays_hashmaps",
+    "is_noise": false,
+    "messages": [
+      {
+        "role": "user",
+        "content": "Just solved Two Sum and Group Anagrams on my first try! Arrays and hash maps feel super natural to me."
+      },
+      {
+        "role": "assistant",
+        "content": "Awesome work! Hash maps are a great strength to have."
+      }
+    ]
+  },
+  {
+    "session_id": 5,
+    "user_id": "ananya_cs",
+    "timestamp": "2026-10-09T21:00:00",
+    "topic_tag": "big_o",
+    "is_noise": false,
+    "messages": [
+      {
+        "role": "user",
+        "content": "I keep getting Big-O time complexity wrong, especially for nested loops with shrinking bounds and recursive trees."
+      },
+      {
+        "role": "assistant",
+        "content": "Let's break down how to count operations per level in a recursion tree."
+      }
+    ]
+  },
+  {
+    "session_id": 6,
+    "user_id": "ananya_cs",
+    "timestamp": "2026-10-11T20:30:00",
+    "topic_tag": "study_habits",
+    "is_noise": false,
+    "messages": [
+      {
+        "role": "user",
+        "content": "By the way, I only have energy for short 15-minute practice bursts in the evening, and I dislike theoretical proofs."
+      },
+      {
+        "role": "assistant",
+        "content": "Noted! I'll keep our evening drills focused to 15-minute practical exercises."
+      }
+    ]
+  },
+  {
+    "session_id": 7,
+    "user_id": "ananya_cs",
+    "timestamp": "2026-10-13T19:20:00",
+    "topic_tag": "binary_search",
+    "is_noise": false,
+    "messages": [
+      {
+        "role": "user",
+        "content": "Binary search is driving me crazy\u2014I always get off-by-one boundary bugs with `left <= right` vs `left < right`."
+      },
+      {
+        "role": "assistant",
+        "content": "Let's pick one invariant template and stick to it every time."
+      }
+    ]
+  },
+  {
+    "session_id": 8,
+    "user_id": "ananya_cs",
+    "timestamp": "2026-10-15T17:10:00",
+    "topic_tag": "small_talk",
+    "is_noise": true,
+    "messages": [
+      {
+        "role": "user",
+        "content": "Ugh, long day of classes today. Just wanted to say hi before taking a nap."
+      },
+      {
+        "role": "assistant",
+        "content": "Get some rest! We'll pick up whenever you're ready."
+      }
+    ]
+  },
+  {
+    "session_id": 9,
+    "user_id": "ananya_cs",
+    "timestamp": "2026-10-17T19:50:00",
+    "topic_tag": "stacks_queues",
+    "is_noise": false,
+    "messages": [
+      {
+        "role": "user",
+        "content": "I nailed Valid Parentheses and Min Stack today. Stacks and queues make total sense to me."
+      },
+      {
+        "role": "assistant",
+        "content": "Great job! Stacks are super clean once you see the LIFO pattern."
+      }
+    ]
+  },
+  {
+    "session_id": 10,
+    "user_id": "ananya_cs",
+    "timestamp": "2026-10-19T20:10:00",
+    "topic_tag": "linked_lists",
+    "is_noise": false,
+    "messages": [
+      {
+        "role": "user",
+        "content": "Linked list pointer reversal is tripping me up\u2014I keep losing the `next` pointer when updating `prev` and `curr`."
+      },
+      {
+        "role": "assistant",
+        "content": "Drawing 3 boxes and saving `nxt = curr.next` first helps a lot."
+      }
+    ]
+  },
+  {
+    "session_id": 11,
+    "user_id": "ananya_cs",
+    "timestamp": "2026-10-22T19:30:00",
+    "topic_tag": "recursion_update",
+    "is_noise": false,
+    "messages": [
+      {
+        "role": "user",
+        "content": "Good news! I finally get recursion now! I solved Fibonacci, factorial, and max tree depth completely on my own."
+      },
+      {
+        "role": "assistant",
+        "content": "Huge milestone! Recursion is officially in your toolkit now."
+      }
+    ]
+  },
+  {
+    "session_id": 12,
+    "user_id": "ananya_cs",
+    "timestamp": "2026-10-24T20:00:00",
+    "topic_tag": "trees",
+    "is_noise": false,
+    "messages": [
+      {
+        "role": "user",
+        "content": "I started binary trees. BFS level-order traversal is easy, but post-order traversal still confuses me."
+      },
+      {
+        "role": "assistant",
+        "content": "BFS with a queue is very intuitive. For post-order, remember Left-Right-Root."
+      }
+    ]
+  },
+  {
+    "session_id": 13,
+    "user_id": "ananya_cs",
+    "timestamp": "2026-10-26T18:00:00",
+    "topic_tag": "small_talk",
+    "is_noise": true,
+    "messages": [
+      {
+        "role": "user",
+        "content": "Drinking way too much iced coffee today. How's your day going?"
+      },
+      {
+        "role": "assistant",
+        "content": "Doing great! Don't forget to hydrate with water too."
+      }
+    ]
+  },
+  {
+    "session_id": 14,
+    "user_id": "ananya_cs",
+    "timestamp": "2026-10-28T19:40:00",
+    "topic_tag": "binary_search_update",
+    "is_noise": false,
+    "messages": [
+      {
+        "role": "user",
+        "content": "I fixed my binary search boundary bugs! Standard binary search is easy now, though rotated sorted arrays still trip me up."
+      },
+      {
+        "role": "assistant",
+        "content": "Nice progress! Rotated arrays just add one sorted-half check."
+      }
+    ]
+  },
+  {
+    "session_id": 15,
+    "user_id": "ananya_cs",
+    "timestamp": "2026-10-30T20:20:00",
+    "topic_tag": "dynamic_programming",
+    "is_noise": false,
+    "messages": [
+      {
+        "role": "user",
+        "content": "Dynamic programming is my biggest wall right now\u2014I struggle with defining state transitions and 2D DP tables."
+      },
+      {
+        "role": "assistant",
+        "content": "DP takes time. We'll start with simple 1D state definitions first."
+      }
+    ]
+  },
+  {
+    "session_id": 16,
+    "user_id": "ananya_cs",
+    "timestamp": "2026-11-01T19:15:00",
+    "topic_tag": "goal_update",
+    "is_noise": false,
+    "messages": [
+      {
+        "role": "user",
+        "content": "Quick update on my goal: I'm now specifically targeting backend engineering internships, so I want more real-world coding style problems."
+      },
+      {
+        "role": "assistant",
+        "content": "Updated! We'll focus on backend-relevant coding and data-structure problems."
+      }
+    ]
+  },
+  {
+    "session_id": 17,
+    "user_id": "ananya_cs",
+    "timestamp": "2026-11-03T20:05:00",
+    "topic_tag": "graphs",
+    "is_noise": false,
+    "messages": [
+      {
+        "role": "user",
+        "content": "Graph BFS and DFS on adjacency lists went smoothly, but I'm struggling with Dijkstra's shortest path algorithm."
+      },
+      {
+        "role": "assistant",
+        "content": "Dijkstra builds on BFS by swapping the queue for a min-heap."
+      }
+    ]
+  },
+  {
+    "session_id": 18,
+    "user_id": "ananya_cs",
+    "timestamp": "2026-11-05T19:50:00",
+    "topic_tag": "linked_lists_update",
+    "is_noise": false,
+    "messages": [
+      {
+        "role": "user",
+        "content": "I drew out the pointer diagrams and finally mastered linked list reversal!"
+      },
+      {
+        "role": "assistant",
+        "content": "Awesome! Once you visualize the pointers, it sticks."
+      }
+    ]
+  },
+  {
+    "session_id": 19,
+    "user_id": "ananya_cs",
+    "timestamp": "2026-11-07T16:40:00",
+    "topic_tag": "small_talk",
+    "is_noise": true,
+    "messages": [
+      {
+        "role": "user",
+        "content": "Going to a weekend hackathon with friends\u2014excited for free pizza!"
+      },
+      {
+        "role": "assistant",
+        "content": "Have fun at the hackathon and enjoy the pizza!"
+      }
+    ]
+  },
+  {
+    "session_id": 20,
+    "user_id": "ananya_cs",
+    "timestamp": "2026-11-10T20:15:00",
+    "topic_tag": "backtracking",
+    "is_noise": false,
+    "messages": [
+      {
+        "role": "user",
+        "content": "Backtracking for permutations and subsets is hard\u2014I never know when to prune or copy the path."
+      },
+      {
+        "role": "assistant",
+        "content": "Remember to append before recursing, pop after, and copy `path[:]` at the base case."
+      }
+    ]
+  },
+  {
+    "session_id": 21,
+    "user_id": "ananya_cs",
+    "timestamp": "2026-11-12T19:30:00",
+    "topic_tag": "hint_preference",
+    "is_noise": false,
+    "messages": [
+      {
+        "role": "user",
+        "content": "One preference: when I ask for practice problems or get stuck, don't give me the full code right away\u2014give me a 1-line hint first."
+      },
+      {
+        "role": "assistant",
+        "content": "Deal! One-line hint first, full code only if you ask."
+      }
+    ]
+  },
+  {
+    "session_id": 22,
+    "user_id": "ananya_cs",
+    "timestamp": "2026-11-15T20:00:00",
+    "topic_tag": "dp_update",
+    "is_noise": false,
+    "messages": [
+      {
+        "role": "user",
+        "content": "I understand 1D dynamic programming now! Climbing Stairs and House Robber clicked, though 2D DP like Knapsack and Edit Distance still confuse me."
+      },
+      {
+        "role": "assistant",
+        "content": "Great step forward! We'll keep 2D DP on our practice list."
+      }
+    ]
+  },
+  {
+    "session_id": 23,
+    "user_id": "ananya_cs",
+    "timestamp": "2026-11-17T19:45:00",
+    "topic_tag": "sql",
+    "is_noise": false,
+    "messages": [
+      {
+        "role": "user",
+        "content": "Since I'm aiming for backend roles, I tried SQL window functions like ROW_NUMBER and PARTITION BY, and I'm really struggling with them."
+      },
+      {
+        "role": "assistant",
+        "content": "Window functions are super important for backend interviews\u2014we can drill those."
+      }
+    ]
+  },
+  {
+    "session_id": 24,
+    "user_id": "ananya_cs",
+    "timestamp": "2026-11-19T18:15:00",
+    "topic_tag": "small_talk",
+    "is_noise": true,
+    "messages": [
+      {
+        "role": "user",
+        "content": "Switched my VS Code theme to Tokyo Night, looks so clean."
+      },
+      {
+        "role": "assistant",
+        "content": "Tokyo Night is a classic!"
+      }
+    ]
+  },
+  {
+    "session_id": 25,
+    "user_id": "ananya_cs",
+    "timestamp": "2026-11-21T20:10:00",
+    "topic_tag": "heaps",
+    "is_noise": false,
+    "messages": [
+      {
+        "role": "user",
+        "content": "Python's `heapq` and priority queue problems like Kth Largest Element feel really comfortable now."
+      },
+      {
+        "role": "assistant",
+        "content": "Nice! That'll actually help a lot when you revisit Dijkstra's algorithm."
+      }
+    ]
+  },
+  {
+    "session_id": 26,
+    "user_id": "ananya_cs",
+    "timestamp": "2026-11-23T19:35:00",
+    "topic_tag": "trees_update",
+    "is_noise": false,
+    "messages": [
+      {
+        "role": "user",
+        "content": "Update: post-order traversal finally makes sense to me now!"
+      },
+      {
+        "role": "assistant",
+        "content": "Glad to hear post-order clicked!"
+      }
+    ]
+  },
+  {
+    "session_id": 27,
+    "user_id": "ananya_cs",
+    "timestamp": "2026-11-25T20:25:00",
+    "topic_tag": "lru_cache",
+    "is_noise": false,
+    "messages": [
+      {
+        "role": "user",
+        "content": "I tried implementing an LRU Cache and got stuck combining the hash map with a doubly linked list."
+      },
+      {
+        "role": "assistant",
+        "content": "LRU Cache is a classic backend interview question\u2014we'll break down the O(1) eviction."
+      }
+    ]
+  },
+  {
+    "session_id": 28,
+    "user_id": "ananya_cs",
+    "timestamp": "2026-11-27T19:55:00",
+    "topic_tag": "big_o_update",
+    "is_noise": false,
+    "messages": [
+      {
+        "role": "user",
+        "content": "I don't struggle with Big-O analysis anymore\u2014I can derive O(n log n) and O(2^n) recurrences accurately now."
+      },
+      {
+        "role": "assistant",
+        "content": "Fantastic! Complexity analysis is a huge confidence booster."
+      }
+    ]
+  },
+  {
+    "session_id": 29,
+    "user_id": "ananya_cs",
+    "timestamp": "2026-11-29T17:50:00",
+    "topic_tag": "small_talk",
+    "is_noise": true,
+    "messages": [
+      {
+        "role": "user",
+        "content": "Just checking in\u2014no study today, taking a break before finals."
+      },
+      {
+        "role": "assistant",
+        "content": "Smart move. Rest up!"
+      }
+    ]
+  },
+  {
+    "session_id": 30,
+    "user_id": "ananya_cs",
+    "timestamp": "2026-12-01T20:00:00",
+    "topic_tag": "practice_request",
+    "is_noise": false,
+    "messages": [
+      {
+        "role": "user",
+        "content": "I'm ready for medium-difficulty practice problems in Python for my backend internship prep."
+      },
+      {
+        "role": "assistant",
+        "content": "Let's pick a focused 15-minute problem and start with a 1-line hint."
+      }
+    ]
+  }
+]
