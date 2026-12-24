@@ -1,0 +1,84 @@
+@import "tailwindcss";
+
+:root {
+  --bg-canvas: #FAF9F5;
+  --bg-surface: #F3F1EC;
+  --bg-elevated: #FFFFFF;
+  --bg-user: #EFECE6;
+  --border-subtle: #E5E0D8;
+  --border-strong: #D6CFC4;
+  --accent: #D97757;
+  --accent-hover: #C46344;
+  --accent-soft: rgba(217, 119, 87, 0.12);
+  --text-primary: #1F1E1D;
+  --text-secondary: #6B6862;
+  --text-muted: #9A958D;
+  --code-bg: #1C1B1A;
+  --code-text: #F4F1EA;
+  --frosted-bg: rgba(250, 249, 245, 0.86);
+}
+
+.dark {
+  --bg-canvas: #171615;
+  --bg-surface: #1F1E1C;
+  --bg-elevated: #262421;
+  --bg-user: #2A2824;
+  --border-subtle: #33302B;
+  --border-strong: #45403A;
+  --accent: #D97757;
+  --accent-hover: #E38667;
+  --accent-soft: rgba(217, 119, 87, 0.16);
+  --text-primary: #F2EFE9;
+  --text-secondary: #A39E93;
+  --text-muted: #78736A;
+  --code-bg: #121110;
+  --code-text: #EDEAE2;
+  --frosted-bg: rgba(23, 22, 21, 0.86);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body, #root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  transition: background-color 0.3s ease, color 0.3s ease;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Subtle procedural paper-grain texture overlay */
+.paper-grain {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 50;
+  opacity: 0.03;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+}
+
+.font-editorial {
+  font-family: 'Newsreader', Georgia, serif;
+  line-height: 1.68;
+}
+
+.font-mono-code {
+  font-family: 'JetBrains Mono', monospace;
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 999px;
+}
