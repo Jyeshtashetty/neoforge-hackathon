@@ -3,7 +3,7 @@
 **Team Members (Ordered by USN):**
 * **K Rakshita Raju** — `1BM23AD031`
 * **Jyeshta Shetty** — `1BM24AD0023`
-* **Maseera Arafat** — `1BM24AD026`
+* **Maseera Arafath** — `1BM24AD026`
 
 ## Overview
 An optimised cross-session agentic-memory AI tutor built with **Google Gemini**, **Qdrant**, **FastEmbed**, **NetworkX**, **Lyzr Agent Studio**, and a **FastAPI + Three.js 3D Interactive Web UI**.
