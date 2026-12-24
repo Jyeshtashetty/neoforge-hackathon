@@ -2,7 +2,7 @@
 
 **Team Members (Ordered by USN):**
 * **K Rakshita Raju** — `1BM23AD031`
-* **Jyeshta Shetty** — `1BM24AD0023`
+* **Jyeshta Shetty** — `1BM24AD023`
 * **Maseera Arafath** — `1BM24AD026`
 
 ## Overview
